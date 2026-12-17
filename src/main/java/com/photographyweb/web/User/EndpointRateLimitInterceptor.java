@@ -18,8 +18,8 @@ public class EndpointRateLimitInterceptor implements HandlerInterceptor {
 
     // Configure each endpoint independently: (capacity, refillRatePerSecond)
     private final Map<String, BucketConfig> endpointConfigs = Map.of(
-        "/user/images/imageId", new BucketConfig(10, 1),   // burst 10, +1 token/sec
-        "/user/images", new BucketConfig(10, 1)    // burst 30, +5 tokens/sec
+        "/user/images/imageId", new BucketConfig(10000, 10000),   // burst 10, +1 token/sec
+        "/user/images", new BucketConfig(10000, 10000)    // burst 30, +5 tokens/sec
     );
 
     // Key: "<path>:<clientIp>" -> TokenBucket
