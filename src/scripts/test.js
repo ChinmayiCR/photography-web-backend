@@ -19,9 +19,9 @@ export const options = {
     scenarios: {
         rps_100_cap_50_vus: {
             executor: "constant-arrival-rate",
-            rate: 160, // ~100 iterations/s (~200 HTTP requests/s across both endpoints)
+            rate: 1000, // ~100 iterations/s (~200 HTTP requests/s across both endpoints)
             timeUnit: "1s",
-            duration: "2m",
+            duration: "50s",
             preAllocatedVUs: 20,
             maxVUs: 80,
         },
