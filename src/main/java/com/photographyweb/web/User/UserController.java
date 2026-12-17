@@ -151,7 +151,7 @@ public class UserController {
     }
 
     @PostMapping("/contactus")
-    public void postContactus(@RequestBody User user){
-        return;
+    public String postContactus(@RequestBody User user){
+        return "Move to contact us";
     }
 }
