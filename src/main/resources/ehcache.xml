@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xmlns="http://www.ehcache.org/v3"
+        xmlns:jsr107="http://www.ehcache.org/v3/jsr107"
+        xsi:schemaLocation="http://www.ehcache.org/v3 http://www.ehcache.org/schema/ehcache-core.xsd">
+
+    <cache-template name="default-cache">
+        <expiry>
+            <tti unit="minutes">30</tti>
+        </expiry>
+        <heap unit="entries">2000</heap>
+    </cache-template>
+
+    <cache alias="com.photographyweb.web.pojo.User" uses-template="default-cache"/>
+
+</config>

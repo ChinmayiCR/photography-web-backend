@@ -1,0 +1,10 @@
+{
+  "endpoint": "/user/images",
+  "target_rps": 100,
+  "duration": "2 minutes",
+  "p95_ms": 451.9518,
+  "error_rate_percent": 0,
+  "dropped_iterations": 11,
+  "total_requests": 11989,
+  "thresholds_passed": true
+}
