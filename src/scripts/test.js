@@ -19,17 +19,17 @@ export const options = {
     scenarios: {
         rps_100_cap_50_vus: {
             executor: "constant-arrival-rate",
-            rate: 120, // ~100 iterations/s (~200 HTTP requests/s across both endpoints)
+            rate: 160, // ~100 iterations/s (~200 HTTP requests/s across both endpoints)
             timeUnit: "1s",
             duration: "2m",
             preAllocatedVUs: 20,
-            maxVUs: 50,
+            maxVUs: 80,
         },
     },
     thresholds: {
         http_req_duration: ["p(95)<500", "p(99)<1000"],
         // Confirm at least some 429s occurred when testing rate limiting:
-        // rate_limited_429: ["count>0"],
+         rate_limited_429: ["count>0"],
         // Optional: only use strict failure rate when NOT expecting 429s,
         // or set a higher threshold while intentionally triggering 429s:
         http_req_failed: ["rate<0.95"],
@@ -41,9 +41,9 @@ function recordResponse(resp, endpointLabel) {
         rateLimited429.add(1, { endpoint: endpointLabel });
     }
 
-    //check(resp, {
-      //  "status is 200 or 429": (r) => r.status === 200 || r.status === 429,
-    //});
+    check(resp, {
+       "status is 200 or 429": (r) => r.status === 200 || r.status === 429,
+    });
 }
 
 export default function () {
